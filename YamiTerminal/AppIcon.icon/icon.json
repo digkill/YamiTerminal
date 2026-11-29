@@ -1,0 +1,15 @@
+{
+  "fill": { "solid": "srgb:0.065,0.048,0.115,1.000" },
+  "groups": [{
+    "name": "Yami",
+    "layers": [{
+      "name": "Y_",
+      "image-name": "Yami.png",
+      "position": { "scale": 1.06, "translation-in-points": [0, 0] }
+    }],
+    "shadow": { "kind": "neutral", "opacity": 0 },
+    "translucency": { "enabled": false, "value": 0 },
+    "specular": false
+  }],
+  "supported-platforms": { "squares": ["macOS"] }
+}

@@ -1,0 +1,472 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		38BE40DE611CF6FFFF89253A /* TerminalWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 131CBA87965099C282EAB376 /* TerminalWindowController.swift */; };
+		4C6A909BCF1A4953BB741327 /* TerminalStatusBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6A909BCF1A4953BB741328 /* TerminalStatusBar.swift */; };
+		42FD3BA1D4644D3583459E31 /* DirectoryHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42FD3BA1D4644D3583459E32 /* DirectoryHistory.swift */; };
+		BE4285BC2C1748449D912C01 /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE4285BC2C1748449D912C02 /* UserSettings.swift */; };
+		A68FB68C6374440A9F9DB911 /* FolderExplorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A68FB68C6374440A9F9DB912 /* FolderExplorer.swift */; };
+		F7098EE043B64D84ABE7BC01 /* ExplorerFileActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7098EE043B64D84ABE7BC02 /* ExplorerFileActions.swift */; };
+		B813BBDAE2624D22A1200A21 /* FileIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = B813BBDAE2624D22A1200A22 /* FileIcons.swift */; };
+		EEAA4BADBB024168AEB116A1 /* SSHConnectionPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAA4BADBB024168AEB116A2 /* SSHConnectionPrompt.swift */; };
+		6873A76C55C945ADBE02D9A5 /* SFTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F894919326A940759FFD5BA0 /* SFTPClient.swift */; };
+		4F3DC1E983A447FD94A300D2 /* SSHSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1032CA966449309C67316F /* SSHSession.swift */; };
+		520461BD87F64424B395FCFE /* SSHProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13728AE56F664E1588E02F10 /* SSHProfile.swift */; };
+		4493C187CDAE63E10CFAF752 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EC62449AAF43B910F6AD06B /* main.swift */; };
+		59E10C5DBA06C82DE93BEB05 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72231FC56F3D7AF336E7469 /* AppDelegate.swift */; };
+		7426FF1A771ECD94154B8E27 /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = 23B21A8B63A51F7B2122C2C0 /* SwiftTerm */; };
+		A70000000000000000000002 /* InterfaceLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70000000000000000000001 /* InterfaceLanguage.swift */; };
+		A70000000000000000000012 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A70000000000000000000011 /* Localizable.xcstrings */; };
+		A70000000000000000000022 /* ../LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = A70000000000000000000021 /* ../LICENSE */; };
+		B80000000000000000000002 /* AppearanceWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B80000000000000000000001 /* AppearanceWindowController.swift */; };
+		B80000000000000000000012 /* TerminalAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = B80000000000000000000011 /* TerminalAppearance.swift */; };
+		B80000000000000000000022 /* KeywordHighlights.swift in Sources */ = {isa = PBXBuildFile; fileRef = B80000000000000000000021 /* KeywordHighlights.swift */; };
+		BA9B96C2E06F2A9B96B1DD36 /* ApplicationMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B676067CB8E8C3DF9327662 /* ApplicationMenu.swift */; };
+		BBD92A49FC8F7970E640EE04 /* SwiftTerm-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = D6E68AB2BC2010FFF67E5F32 /* SwiftTerm-LICENSE.txt */; };
+		AB14E10BD5CA440457EF013B /* Catppuccin-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = AB14E10BD5CA440457EF013C /* Catppuccin-LICENSE.txt */; };
+		AB033ED5D6D541A99000001B /* UbuntuMono in Resources */ = {isa = PBXBuildFile; fileRef = AB033ED5D6D541A99000001C /* UbuntuMono */; };
+		DCA30F6944A74A7192EBF02B /* Seti in Resources */ = {isa = PBXBuildFile; fileRef = DCA30F6944A74A7192EBF02C /* Seti */; };
+		BE9CC64A7C6C987A59C1BC49 /* ShellSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3309CC13F27D669A00C8898C /* ShellSession.swift */; };
+		CFE647DC6415FD798763AB96 /* TerminalProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AF58FAA679F1CBB89A20F42 /* TerminalProfile.swift */; };
+		E4029352B004AC6C07F6F835 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 5E0186B29291834945988B6B /* AppIcon.icon */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		033C5C9DE264346132602129 /* Yami Terminal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Yami Terminal.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		131CBA87965099C282EAB376 /* TerminalWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalWindowController.swift; sourceTree = "<group>"; };
+		4C6A909BCF1A4953BB741328 /* TerminalStatusBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalStatusBar.swift; sourceTree = "<group>"; };
+		42FD3BA1D4644D3583459E32 /* DirectoryHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectoryHistory.swift; sourceTree = "<group>"; };
+		BE4285BC2C1748449D912C02 /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
+		A68FB68C6374440A9F9DB912 /* FolderExplorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderExplorer.swift; sourceTree = "<group>"; };
+		F7098EE043B64D84ABE7BC02 /* ExplorerFileActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplorerFileActions.swift; sourceTree = "<group>"; };
+		B813BBDAE2624D22A1200A22 /* FileIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileIcons.swift; sourceTree = "<group>"; };
+		EEAA4BADBB024168AEB116A2 /* SSHConnectionPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHConnectionPrompt.swift; sourceTree = "<group>"; };
+		F894919326A940759FFD5BA0 /* SFTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SFTPClient.swift; sourceTree = "<group>"; };
+		9F1032CA966449309C67316F /* SSHSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHSession.swift; sourceTree = "<group>"; };
+		13728AE56F664E1588E02F10 /* SSHProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHProfile.swift; sourceTree = "<group>"; };
+		3309CC13F27D669A00C8898C /* ShellSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellSession.swift; sourceTree = "<group>"; };
+		3EC62449AAF43B910F6AD06B /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		5E0186B29291834945988B6B /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		6AF58FAA679F1CBB89A20F42 /* TerminalProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalProfile.swift; sourceTree = "<group>"; };
+		9B676067CB8E8C3DF9327662 /* ApplicationMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationMenu.swift; sourceTree = "<group>"; };
+		A70000000000000000000001 /* InterfaceLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterfaceLanguage.swift; sourceTree = "<group>"; };
+		A70000000000000000000011 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		A70000000000000000000021 /* ../LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = ../LICENSE; sourceTree = "<group>"; };
+		B80000000000000000000001 /* AppearanceWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceWindowController.swift; sourceTree = "<group>"; };
+		B80000000000000000000011 /* TerminalAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalAppearance.swift; sourceTree = "<group>"; };
+		B80000000000000000000021 /* KeywordHighlights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeywordHighlights.swift; sourceTree = "<group>"; };
+		C72231FC56F3D7AF336E7469 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		D6E68AB2BC2010FFF67E5F32 /* SwiftTerm-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SwiftTerm-LICENSE.txt"; sourceTree = "<group>"; };
+		AB14E10BD5CA440457EF013C /* Catppuccin-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Catppuccin-LICENSE.txt"; sourceTree = "<group>"; };
+		AB033ED5D6D541A99000001C /* UbuntuMono */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "UbuntuMono"; sourceTree = "<group>"; };
+		DCA30F6944A74A7192EBF02C /* Seti */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "Seti"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		19E137EB876D3F6B44D8F1A1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7426FF1A771ECD94154B8E27 /* SwiftTerm in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0E196DB42130A89AAED8E89F = {
+			isa = PBXGroup;
+			children = (
+				8BB934E795CF97BAD90D48DA /* YamiTerminal */,
+				BF05A1FBEA5A607DFF0D105D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8BB934E795CF97BAD90D48DA /* YamiTerminal */ = {
+			isa = PBXGroup;
+			children = (
+				C72231FC56F3D7AF336E7469 /* AppDelegate.swift */,
+				A70000000000000000000021 /* ../LICENSE */,
+				A70000000000000000000011 /* Localizable.xcstrings */,
+				A70000000000000000000001 /* InterfaceLanguage.swift */,
+				B80000000000000000000021 /* KeywordHighlights.swift */,
+				B80000000000000000000011 /* TerminalAppearance.swift */,
+				B80000000000000000000001 /* AppearanceWindowController.swift */,
+				9B676067CB8E8C3DF9327662 /* ApplicationMenu.swift */,
+				5E0186B29291834945988B6B /* AppIcon.icon */,
+				3EC62449AAF43B910F6AD06B /* main.swift */,
+				3309CC13F27D669A00C8898C /* ShellSession.swift */,
+				D6E68AB2BC2010FFF67E5F32 /* SwiftTerm-LICENSE.txt */,
+				AB14E10BD5CA440457EF013C /* Catppuccin-LICENSE.txt */,
+				AB033ED5D6D541A99000001C /* UbuntuMono */,
+				DCA30F6944A74A7192EBF02C /* Seti */,
+				6AF58FAA679F1CBB89A20F42 /* TerminalProfile.swift */,
+				131CBA87965099C282EAB376 /* TerminalWindowController.swift */,
+				4C6A909BCF1A4953BB741328 /* TerminalStatusBar.swift */,
+				42FD3BA1D4644D3583459E32 /* DirectoryHistory.swift */,
+				BE4285BC2C1748449D912C02 /* UserSettings.swift */,
+				A68FB68C6374440A9F9DB912 /* FolderExplorer.swift */,
+				F7098EE043B64D84ABE7BC02 /* ExplorerFileActions.swift */,
+				B813BBDAE2624D22A1200A22 /* FileIcons.swift */,
+				EEAA4BADBB024168AEB116A2 /* SSHConnectionPrompt.swift */,
+				F894919326A940759FFD5BA0 /* SFTPClient.swift */,
+				9F1032CA966449309C67316F /* SSHSession.swift */,
+				13728AE56F664E1588E02F10 /* SSHProfile.swift */,
+			);
+			path = YamiTerminal;
+			sourceTree = "<group>";
+		};
+		BF05A1FBEA5A607DFF0D105D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				033C5C9DE264346132602129 /* Yami Terminal.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BD7A833E96BC3DA01F7F0B95 /* YamiTerminal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0C08119DF31D43BFA5E3AF73 /* Build configuration list for PBXNativeTarget "YamiTerminal" */;
+			buildPhases = (
+				E9A1E2DC5AA2A1CCAC1EB488 /* Sources */,
+				7DE0F34B08B4476C18DA0C00 /* Resources */,
+				19E137EB876D3F6B44D8F1A1 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = YamiTerminal;
+			packageProductDependencies = (
+				23B21A8B63A51F7B2122C2C0 /* SwiftTerm */,
+			);
+			productName = "Yami Terminal";
+			productReference = 033C5C9DE264346132602129 /* Yami Terminal.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		36EE7FAA74403550B159FEB1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = F62766B705BDEF29A96884FA /* Build configuration list for PBXProject "YamiTerminal" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				ru,
+				th,
+				"zh-Hans",
+				ko,
+				ja,
+				fr,
+				de,
+				es,
+			);
+			mainGroup = 0E196DB42130A89AAED8E89F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7199B4DFF21C120075406C1C /* XCRemoteSwiftPackageReference "SwiftTerm" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BF05A1FBEA5A607DFF0D105D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BD7A833E96BC3DA01F7F0B95 /* YamiTerminal */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7DE0F34B08B4476C18DA0C00 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E4029352B004AC6C07F6F835 /* AppIcon.icon in Resources */,
+				BBD92A49FC8F7970E640EE04 /* SwiftTerm-LICENSE.txt in Resources */,
+				AB14E10BD5CA440457EF013B /* Catppuccin-LICENSE.txt in Resources */,
+				AB033ED5D6D541A99000001B /* UbuntuMono in Resources */,
+				DCA30F6944A74A7192EBF02B /* Seti in Resources */,
+				A70000000000000000000022 /* ../LICENSE in Resources */,
+				A70000000000000000000012 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E9A1E2DC5AA2A1CCAC1EB488 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59E10C5DBA06C82DE93BEB05 /* AppDelegate.swift in Sources */,
+				BA9B96C2E06F2A9B96B1DD36 /* ApplicationMenu.swift in Sources */,
+				BE9CC64A7C6C987A59C1BC49 /* ShellSession.swift in Sources */,
+				CFE647DC6415FD798763AB96 /* TerminalProfile.swift in Sources */,
+				38BE40DE611CF6FFFF89253A /* TerminalWindowController.swift in Sources */,
+				4C6A909BCF1A4953BB741327 /* TerminalStatusBar.swift in Sources */,
+				42FD3BA1D4644D3583459E31 /* DirectoryHistory.swift in Sources */,
+				BE4285BC2C1748449D912C01 /* UserSettings.swift in Sources */,
+				A68FB68C6374440A9F9DB911 /* FolderExplorer.swift in Sources */,
+				F7098EE043B64D84ABE7BC01 /* ExplorerFileActions.swift in Sources */,
+				B813BBDAE2624D22A1200A21 /* FileIcons.swift in Sources */,
+				EEAA4BADBB024168AEB116A1 /* SSHConnectionPrompt.swift in Sources */,
+				6873A76C55C945ADBE02D9A5 /* SFTPClient.swift in Sources */,
+				4F3DC1E983A447FD94A300D2 /* SSHSession.swift in Sources */,
+				520461BD87F64424B395FCFE /* SSHProfile.swift in Sources */,
+				4493C187CDAE63E10CFAF752 /* main.swift in Sources */,
+				A70000000000000000000002 /* InterfaceLanguage.swift in Sources */,
+				B80000000000000000000022 /* KeywordHighlights.swift in Sources */,
+				B80000000000000000000012 /* TerminalAppearance.swift in Sources */,
+				B80000000000000000000002 /* AppearanceWindowController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		21B7B2B06E2F8A43DC2B3720 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		744B25DC8E88FC9E65E9BE3F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 39CP3623CD;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 19;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Yami Terminal";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Vitaliy Edifanov · MediaRise.org · alexcatleva@gmail.com";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.11.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.mediarise.YamiTerminal;
+				PRODUCT_NAME = "Yami Terminal";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		83A97C8ACC78C497B36D5B2E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = 39CP3623CD;
+				ENABLE_HARDENED_RUNTIME = YES;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 19;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Yami Terminal";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Vitaliy Edifanov · MediaRise.org · alexcatleva@gmail.com";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.11.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.mediarise.YamiTerminal;
+				PRODUCT_NAME = "Yami Terminal";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8F3BB4938B78D084E2F52F0B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0C08119DF31D43BFA5E3AF73 /* Build configuration list for PBXNativeTarget "YamiTerminal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				744B25DC8E88FC9E65E9BE3F /* Debug */,
+				83A97C8ACC78C497B36D5B2E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F62766B705BDEF29A96884FA /* Build configuration list for PBXProject "YamiTerminal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F3BB4938B78D084E2F52F0B /* Debug */,
+				21B7B2B06E2F8A43DC2B3720 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7199B4DFF21C120075406C1C /* XCRemoteSwiftPackageReference "SwiftTerm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/migueldeicaza/SwiftTerm.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.20.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		23B21A8B63A51F7B2122C2C0 /* SwiftTerm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7199B4DFF21C120075406C1C /* XCRemoteSwiftPackageReference "SwiftTerm" */;
+			productName = SwiftTerm;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 36EE7FAA74403550B159FEB1 /* Project object */;
+}
