@@ -1,104 +1,111 @@
 # Yami Terminal
 
-Нативный терминал для macOS 14 и новее. Каждая локальная вкладка запускает отдельную login-оболочку текущего пользователя через PTY. За окна и меню отвечает AppKit, за эмуляцию терминала — SwiftTerm.
+**English** · [Русский](README.ru.md)
 
-## Запуск
+Yami Terminal is a native terminal for macOS 14 and later. Open a local shell or an SSH connection in a tab and browse its files alongside the terminal. Each local tab runs your login shell in its own pseudoterminal (PTY). Yami Terminal uses AppKit for windows and menus and SwiftTerm for terminal emulation.
 
-На Mac с Apple Silicon можно сразу открыть `dist/Yami Terminal.app`. Для сборки из исходников откройте `YamiTerminal.xcodeproj`, выберите схему **YamiTerminal**, устройство **My Mac** и нажмите **⌘R**. При первой сборке Xcode скачает зависимости. Если Xcode запросит разрешение для `SwiftTermBuildInfoPlugin`, этот плагин генерирует сведения о версии библиотеки.
+## Getting started
 
-## Сохранение настроек
+[Download Yami Terminal for Apple Silicon](https://yamiterm.com/). If you already have a local build, open `dist/Yami Terminal.app`.
 
-Yami Terminal хранит настройки в `~/.yami-terminal/settings.json`. В файл записываются язык интерфейса, тема, параметры шрифтов и цветов для каждой темы, а также видимость и выбранная ширина проводника. Перетащите разделитель между проводником и терминалом, чтобы изменить ширину. Новые локальные и SSH-вкладки используют последний выбранный вид, в том числе после перезапуска. При первом запуске обновления приложение переносит прежние настройки оформления и языка из настроек macOS.
+To build from source, open `YamiTerminal.xcodeproj` in Xcode, select the **YamiTerminal** scheme and **My Mac**, then press **⌘R**. Xcode downloads the dependencies on the first build. If Xcode asks for permission to run `SwiftTermBuildInfoPlugin`, the plugin generates version information for SwiftTerm.
 
-## Язык интерфейса
+## Settings and language
 
-По умолчанию используется язык macOS. Другой язык можно выбрать в меню **Yami Terminal → Язык**. Выбор применяется при следующем запуске. Переводы находятся в файле `YamiTerminal/Localizable.xcstrings`.
+Yami Terminal saves your interface language, theme, per-theme fonts and colors, and File Explorer visibility and width in `~/.yami-terminal/settings.json`. Drag the divider to resize the explorer. New local and SSH tabs use the most recent layout, even after you restart the app. When you upgrade from a version that stored appearance and language preferences in macOS defaults, Yami Terminal imports them on first launch.
 
-## Оформление
+The interface follows the macOS language by default. To override it, choose **Yami Terminal → Language** and restart the app. Translations live in `YamiTerminal/Localizable.xcstrings`.
 
-Откройте **Yami Terminal → Настройки…** (⌘,). У каждой темы сохраняются своя моноширинная гарнитура, начертание, размер и цвета. Изменения сразу видны в образце и в открытых вкладках. Кнопка «Сбросить настройки темы» возвращает исходное оформление выбранной темы.
+## Appearance
 
-При первом запуске выбрана **Catppuccin Mocha**. Обычный текст светлый, ключевые слова лавандовые, строки зелёные, числа персиковые, а комментарии серо-голубые. Для переменных используется бледно-розовый, для меток `WARN` и `ERROR` — жёлтый и красный. Тема также задаёт 16 стандартных ANSI-цветов. [Палитра Catppuccin](https://catppuccin.com/palette/)
+Open **Yami Terminal → Settings…** (**⌘,**) to change the monospaced font, style, size, and colors for the selected theme. Changes appear in the preview and in open tabs as you edit. Use the theme reset button to restore its original settings.
 
-Тема **Ubuntu Terminal** воспроизводит классический баклажановый фон `#300A24`, светлый текст и 16 цветов Tango. Шрифт Ubuntu Mono входит в приложение в обычном, полужирном, курсивном и полужирном курсивном начертаниях. [Шрифт Ubuntu Mono](https://design.ubuntu.com/font) · [Лицензия шрифта](YamiTerminal/UbuntuMono/LICENCE.txt)
+**Catppuccin Mocha** is the default. It uses light text, lavender keywords, green strings, peach numbers, blue-gray comments, and pale pink variables. `WARN` is yellow and `ERROR` is red. The theme also defines the 16 standard ANSI colors. [Catppuccin palette](https://catppuccin.com/palette/)
 
-Список служебных слов можно дополнить, например, метками `ERROR` и `WARN`. Подсветка отмечает целые слова с учётом регистра в обычном экране терминала. Программы с альтернативным экраном, например Vim, используют собственную подсветку.
+**Ubuntu Terminal** pairs the classic aubergine background (`#300A24`) with light text and the 16 Tango colors. The app bundles Ubuntu Mono in regular, bold, italic, and bold italic. [Ubuntu Mono](https://design.ubuntu.com/font) · [Font license](YamiTerminal/UbuntuMono/LICENCE.txt)
 
-## Изображения и ссылки
+Add words such as `ERROR` or `WARN` to the keyword list to highlight them in regular terminal output. Matching is case-sensitive and applies to whole words. Full-screen programs that use the alternate screen, such as Vim, control their own highlighting.
 
-Программы с поддержкой Kitty Graphics, включая Codex CLI, могут показывать изображения прямо в терминале. Каждая локальная вкладка передаёт `KITTY_WINDOW_ID` со своим номером окна, чтобы Codex мог выбрать этот протокол.
+## Inline images and links
 
-В обычном выводе нажмите на веб-ссылку или путь к файлу. В интерактивных программах со своим управлением мышью используйте **⌘‑клик**, чтобы открыть ссылку средствами macOS. В локальной вкладке относительные пути отсчитываются от рабочего каталога оболочки.
+Programs that support the Kitty graphics protocol, including Codex CLI, can display images directly in the terminal. Each local tab sets `KITTY_WINDOW_ID` to its window number so Codex can detect support.
 
-## Управление
+Click a web link or file path in regular output to open it. In an interactive program that handles mouse input, use **⌘-click** to open the link with macOS. In local tabs, relative file paths resolve from the shell’s working directory.
 
-| Сочетание | Действие |
+## Keyboard shortcuts
+
+| Shortcut | Action |
 | --- | --- |
-| ⌘N | Новое окно в домашнем каталоге |
-| ⌘⌥T | Выбрать тип новой вкладки |
-| ⌘T | Новая вкладка в рабочем каталоге активной оболочки |
-| ⌘⇧T | Новая вкладка SSH |
-| ⌘W | Закрыть вкладку или окно |
-| ⌃Tab / ⌃⇧Tab | Следующая / предыдущая вкладка |
-| ⌘C / ⌘V | Копировать выделение / вставить |
-| ⌃C | Прервать текущую команду |
-| ⌘⇧O | Открыть рабочий каталог активной вкладки в Finder |
-| ⌘B | Показать или скрыть проводник в локальной или SSH-вкладке |
-| ⌘F | Поиск по выводу |
-| ⌘K | Очистить историю прокрутки |
-| ⌘+ / ⌘− / ⌘0 | Увеличить, уменьшить или восстановить размер шрифта |
+| ⌘N | Open a new window in your home directory |
+| ⌘⌥T | Choose the type of tab to open |
+| ⌘T | Open a local tab in the active shell’s working directory |
+| ⌘⇧T | Open a new SSH tab |
+| ⌘W | Close the tab or window |
+| ⌃Tab / ⌃⇧Tab | Switch to the next or previous tab |
+| ⌘C / ⌘V | Copy the selection or paste |
+| ⌃C | Interrupt the current command |
+| ⌘⇧O | Open the active tab’s working directory in Finder |
+| ⌘B | Show or hide File Explorer in a local or SSH tab |
+| ⌘F | Find text in terminal output |
+| ⌘K | Clear scrollback |
+| ⌘+ / ⌘− / ⌘0 | Increase, decrease, or reset the font size |
 
-Полоса вкладок видна уже в первом окне. Нажмите **+**, чтобы выбрать локальный терминал или новую вкладку SSH. После завершения соединения вывод остаётся доступным.
+The tab bar is visible from the first window. Click **+** to choose a local or SSH tab. After a connection closes or a shell exits, its output stays in the tab so you can read or copy it.
 
-### SSH-профили и SFTP
+## SSH profiles and jump hosts
 
-Откройте меню **SSH** или нажмите **+** в полосе вкладок и выберите сохранённый профиль. Подключение откроется в новой вкладке. Именованные категории отображаются как подменю, профили без категории доступны сразу. Чтобы изменить категорию, откройте **⌘⇧T**, выберите профиль, введите название категории или выберите существующую кнопкой с папкой и нажмите **Сохранить**.
+Press **⌘⇧T** and enter `user@host` or a host alias from `~/.ssh/config`. An address is enough for a quick connection. To save a profile, give it a name. Each profile can specify a port, identity file, key passphrase, and login password. Separate checkboxes let you save the password and passphrase in macOS Keychain. The passphrase unlocks the selected key on your Mac. Connection settings live in `~/.yami-terminal/ssh-profiles.json`.
 
-Нажмите **⌘⇧T** и введите `user@host` или псевдоним из `~/.ssh/config`. Для быстрого подключения достаточно адреса. Чтобы сохранить профиль, дайте ему имя. У каждого профиля свои порт, ключ, парольная фраза ключа и пароль входа. Флажки позволяют по отдельности сохранить пароль и фразу в Связке ключей macOS. Фраза разблокирует выбранный ключ на Mac. Параметры подключения сохраняются в `~/.yami-terminal/ssh-profiles.json`.
+To connect using a saved profile, select it from the **SSH** menu or the **+** menu in the tab bar. Each category has its own submenu. Uncategorized profiles appear directly in the menu. To organize a profile, press **⌘⇧T**, select it, enter a category or use the folder button to choose an existing one, then click **Save**.
 
-Чтобы подключиться через промежуточный сервер, сначала сохраните его как обычный SSH-профиль со своим адресом и способом входа. В профиле конечного сервера выберите его имя в поле «Промежуточный хост». Для нескольких переходов у промежуточного профиля можно выбрать свой промежуточный профиль. Изменения профиля действуют при следующем подключении.
+To connect through a jump host, save the jump host as a profile with its own address and credentials. In the destination profile, select that profile as the jump host. You can chain multiple hops by assigning a jump host to an intermediate profile. Profile changes take effect on the next connection.
 
-Пункт «Ввести адрес…» поддерживает ручной маршрут OpenSSH, например `user@bastion:2222` или несколько адресов через запятую. Для такого маршрута настройки ключей промежуточных серверов можно задать в `~/.ssh/config`.
+You can also enter an OpenSSH jump address manually, such as `user@bastion:2222`, or a comma-separated list of hops. Configure the identity files for those hosts in `~/.ssh/config`.
 
-В SSH-вкладке **⌘B** открывает дерево файлов сервера от корня `/`. Проводник использует подсистему SFTP уже открытого SSH-соединения. Двойной щелчок по файлу открывает диалог скачивания. Для отправки файла выберите папку и нажмите кнопку со стрелкой вверх или используйте её контекстное меню. Если файл с таким именем уже есть на сервере, загрузка завершится ошибкой и сохранит имеющийся файл.
+Click **↻** in the SSH tab header to reconnect the terminal and its SFTP explorer. Saved profiles use their latest route settings. If OpenSSH fails, its message and exit code or signal number remain in the terminal.
 
-Внизу SSH-вкладки во время передачи видны имя файла, исходный и конечный пути, число переданных байтов и шкала прогресса. Если сервер сообщает размер, показывается также процент. После отправки проводник раскрывает папку назначения и выделяет файл. После скачивания обновляются открытые локальные проводники.
+## SFTP file transfers
 
-Кнопка **↻** в заголовке SSH-вкладки переподключает текущую вкладку и её SFTP-проводник. Для сохранённого профиля она использует актуальные настройки маршрута. Если OpenSSH завершился с ошибкой, в терминале остаются его сообщение и код завершения или номер сигнала.
+In an SSH tab, press **⌘B** to browse the server from its root directory (`/`). File Explorer uses the SFTP subsystem of the tab’s existing SSH connection.
 
-Чтобы удалить объект на сервере, выберите **Удалить с сервера…** в контекстном меню или нажмите **⌘⌫** в проводнике. Диалог покажет адрес и путь. После подтверждения папка удаляется со всем содержимым, включая скрытые файлы. При выборе символической ссылки удаляется сама ссылка.
+- **Download** a file by double-clicking it and choosing a local destination.
+- **Upload** a file by selecting a remote folder and clicking the up-arrow button, or by using the folder’s context menu. If a file with the same name already exists on the server, the upload stops and the existing file stays intact.
+- **Rename** the selected file or folder with **Return** or the context menu. Drag files into a folder to move them within the connection. Hold **⌥ Option** while dragging to copy. If a copy’s name is already in use, it gets a numbered name.
+- **Delete** a remote item with **Delete from Server…** in the context menu or **⌘⌫**. The confirmation dialog shows the server and path. Deleting a folder removes its contents, including hidden files. Deleting a symbolic link removes the link itself.
 
-В локальном и SFTP-проводнике нажмите **Return** на выбранном файле или папке, чтобы изменить имя. Та же команда есть в контекстном меню. Чтобы переместить файлы, перетащите выделение в папку. Удерживайте **⌥ Option**, чтобы скопировать файлы. При совпадении имён копия получает номер. В SSH-вкладке эти действия выполняются в рамках её соединения.
+During a transfer, the bottom of the SSH tab shows the filename, source and destination paths, bytes transferred, and a progress bar. A percentage appears when the server reports the file size. After an upload, the explorer expands the destination folder and selects the file. After a download, open local explorers refresh.
 
-### Локальный проводник
+## Local File Explorer
 
-**Вид → Показать проводник** открывает слева дерево текущей рабочей папки. Стрелка рядом с папкой раскрывает её, а правый щелчок даёт перейти в неё в терминале. Двойной щелчок по файлу показывает его в Finder. После `cd` проводник следует за оболочкой. Чтобы перечитать содержимое текущего дерева, нажмите кнопку обновления над списком.
+Choose **View → Show File Explorer** to open the directory tree beside your shell. It follows the working directory when you run `cd`. Click the arrow beside a folder to expand it, or right-click the folder to switch to it in the terminal. Double-click a file to reveal it in Finder. Use the refresh button above the tree to reload it.
 
-Правый щелчок по файлу открывает меню **Открыть с помощью → nano в Yami Terminal**. Редактор запускается в отдельной вкладке. Предпочтение отдаётся установленному nano из Homebrew или MacPorts, затем системному `/usr/bin/nano` (на некоторых версиях macOS это Pico). В этом же меню доступны приложения macOS. Через контекстное меню можно копировать, вырезать, вставлять, переименовывать объекты, создавать папки и перемещать объекты в Корзину. Вставка на папке помещает объект внутрь неё, на файле или свободном месте — в соответствующий каталог. При совпадении имён копия получает номер, а перемещение сообщает о конфликте.
+Right-click a file and choose **Open With → nano in Yami Terminal** to edit it in a new tab. Yami Terminal looks for nano from Homebrew or MacPorts, then falls back to `/usr/bin/nano` (Pico on some versions of macOS). The same menu also lists macOS apps that can open the file.
 
-Строка состояния внизу каждой локальной вкладки показывает рабочий каталог оболочки, имя оболочки или активной программы и размер терминала в столбцах и строках.
+Use the context menu to copy, cut, paste, rename, create folders, or move items to the Trash. Paste on a folder to place items inside it, or on a file or empty space to paste into the containing directory. Press **Return** to rename, drag to a folder to move, or hold **⌥ Option** while dragging to copy. Copies get numbered names when needed. A move reports a conflict if the name is already in use.
 
-Нажмите на родительскую папку в пути, чтобы перейти в неё командой `cd`. Нажатие на текущую папку открывает диалог выбора каталога. Правый щелчок по папке позволяет открыть её в Finder или скопировать путь. Переход выполняется в оболочке и сбрасывает недописанную команду.
+### Working directory and history
 
-Стрелки справа от пути перемещают назад и вперёд по каталогам вкладки. После перехода из середины истории в новую папку начинается новая ветка. Кнопка с часами открывает общий список последних 100 посещённых папок. Выберите папку, чтобы перейти в неё. Список сохраняется в `~/.yami-terminal/navigation-history.json`.
+The status bar in each local tab shows the working directory, the shell or foreground program, and the terminal size in columns and rows.
 
-После `exit` вывод остаётся в окне и его можно скопировать.
+Click a parent folder in the path to run `cd`, or click the current folder to choose another directory. Navigating this way replaces any unfinished command at the prompt. Right-click a folder in the path to open it in Finder or copy its path.
 
-## Как доработать под себя
+Use the back and forward arrows beside the path to revisit directories in the current tab. If you go back and then open a new folder, the forward history follows the new route. The clock button lists the last 100 visited directories across tabs. Select one to jump to it. This list is saved in `~/.yami-terminal/navigation-history.json`.
 
-- **TerminalAppearance.swift** содержит темы и их исходные настройки. **TerminalProfile.swift** применяет оформление и задаёт начальную сетку 80×24 и глубину прокрутки.
-- **ApplicationMenu.swift** содержит пункты меню и сочетания клавиш. Ссылку для пункта «Поддержать проект…» задаёт `donationURL` в **AppDelegate.swift**. Пункт открывает страницу проекта на DonationAlerts в браузере по умолчанию.
-- **ShellSession.swift** выбирает оболочку из учётной записи macOS и формирует её окружение.
-- **TerminalWindowController.swift** связывает окно, терминальное представление и процесс. **AppDelegate.swift** создаёт окна и вкладки.
+## Customizing the source
 
-Приглашение командной строки, алиасы и автодополнение настраиваются в файлах самой оболочки. Для интерактивной `zsh` это обычно `~/.zshrc`.
+- `TerminalAppearance.swift` defines themes and their defaults. `TerminalProfile.swift` applies them and sets the initial 80×24 grid and scrollback depth.
+- `ApplicationMenu.swift` defines menus and keyboard shortcuts. The **Support the Project…** menu item opens the project’s DonationAlerts page in the default browser. Its destination is set by `donationURL` in `AppDelegate.swift`.
+- `ShellSession.swift` selects the shell from the macOS user account and builds its environment.
+- `TerminalWindowController.swift` connects the window, terminal view, and process. `AppDelegate.swift` creates windows and tabs.
 
-## Лицензия
+Configure your prompt, aliases, and completions in your shell’s startup files. Interactive zsh usually reads `~/.zshrc`.
+
+## License and credits
 
 © 2026 Vitaliy Edifanov · MediaRise.org · alexcatleva@gmail.com
 
-Yami Terminal распространяется по лицензии MIT. При распространении копий или существенных частей программы сохраняйте уведомление об авторских правах и текст лицензии. [Лицензия Yami Terminal](LICENSE) · [Лицензия SwiftTerm](YamiTerminal/SwiftTerm-LICENSE.txt)
+Yami Terminal is available under the MIT License. When redistributing copies or substantial portions of the software, include the copyright and license notices. [Yami Terminal license](LICENSE) · [SwiftTerm license](YamiTerminal/SwiftTerm-LICENSE.txt)
 
-Цвета Catppuccin Mocha распространяются по лицензии MIT. [Лицензия Catppuccin](YamiTerminal/Catppuccin-LICENSE.txt)
+The Catppuccin Mocha colors are available under the MIT License. [Catppuccin license](YamiTerminal/Catppuccin-LICENSE.txt)
 
-В проводнике используются значки из темы Seti для Visual Studio Code. Таблица соответствий имён и расширений находится в [associations.json](YamiTerminal/Seti/associations.json). [Тема Seti в VS Code](https://github.com/microsoft/vscode/tree/main/extensions/theme-seti) · [Лицензия VS Code](YamiTerminal/Seti/VSCode-LICENSE.txt) · [Лицензия Seti UI](YamiTerminal/Seti/ThirdPartyNotices.txt)
+File Explorer uses icons from the Seti theme for Visual Studio Code. File name and extension mappings are listed in the project’s association table. [Association table](YamiTerminal/Seti/associations.json) · [Seti theme in VS Code](https://github.com/microsoft/vscode/tree/main/extensions/theme-seti) · [VS Code license](YamiTerminal/Seti/VSCode-LICENSE.txt) · [Seti UI license](YamiTerminal/Seti/ThirdPartyNotices.txt)
