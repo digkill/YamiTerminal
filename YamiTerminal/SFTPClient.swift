@@ -282,8 +282,33 @@ final class SFTPService {
     let session: SSHSession
     private let lock = NSLock()
     private var closed = false
+    private var observedControlSocket = false
     private var processes: [Process] = []
     init(_ session: SSHSession) { self.session = session }
+
+    var hasSeenControlSocket: Bool {
+        lock.withLock {
+            if !observedControlSocket { _ = observeControlSocket() }
+            return observedControlSocket
+        }
+    }
+
+    // Called with the lock held. Socket history belongs to this tab's current master.
+    private func observeControlSocket() -> Bool {
+        let present = FileManager.default.fileExists(atPath: session.controlPath)
+        if present { observedControlSocket = true }
+        return present
+    }
+
+    private func checkChannelAvailability() throws {
+        guard !closed else { throw SSHError(String(localized: "SSH session ended.")) }
+        guard observeControlSocket() else {
+            if observedControlSocket {
+                throw SSHError(String(localized: "Cannot open a new SFTP channel. Reconnect the SSH tab to browse files again."))
+            }
+            throw SSHError(String(localized: "Waiting for SSH authentication…"))
+        }
+    }
 
     func run<T>(_ operation: (SFTPClient) throws -> T) throws -> T {
         let process = Process(), input = Pipe(), output = Pipe()
@@ -292,10 +317,7 @@ final class SFTPService {
                              "-o", "ProxyCommand=/usr/bin/false", "-o", "BatchMode=yes", "-T", "-s", "--", session.profile.address, "sftp"]
         process.standardInput = input; process.standardOutput = output; process.standardError = FileHandle.nullDevice
         try lock.withLock {
-            guard !closed else { throw SSHError(String(localized: "SSH session ended.")) }
-            guard FileManager.default.fileExists(atPath: session.controlPath) else {
-                throw SSHError(String(localized: "Waiting for SSH authentication…"))
-            }
+            try checkChannelAvailability()
             try process.run()
             processes.append(process)
         }
@@ -306,7 +328,15 @@ final class SFTPService {
             process.waitUntilExit()
             lock.withLock { processes.removeAll { $0 === process } }
         }
-        return try operation(SFTPClient(input: input.fileHandleForWriting, output: output.fileHandleForReading))
+        let client: SFTPClient
+        do {
+            client = try SFTPClient(input: input.fileHandleForWriting, output: output.fileHandleForReading)
+        } catch {
+            // The socket may disappear between the preflight check and channel setup.
+            try lock.withLock { try checkChannelAvailability() }
+            throw error
+        }
+        return try operation(client)
     }
 
     func stop() {

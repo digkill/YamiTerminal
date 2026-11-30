@@ -153,7 +153,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             self?.openSession(tabOf: session, target: .editor(file))
         }
         if let parentWindow = parent?.window {
-            parentWindow.addTabbedWindow(window, ordered: .above)
+            if let group = parentWindow.tabGroup {
+                group.insertWindow(window, at: group.windows.count)
+            } else {
+                parentWindow.addTabbedWindow(window, ordered: .above)
+            }
             parentWindow.tabGroup?.selectedWindow = window
         } else {
             window.tabbingMode = .disallowed

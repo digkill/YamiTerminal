@@ -227,7 +227,7 @@ final class TerminalWindowController: NSWindowController, NSWindowDelegate, Loca
             if case .ssh(let session) = target {
                 sftpTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] timer in
                     guard let self else { timer.invalidate(); return }
-                    if FileManager.default.fileExists(atPath: session.controlPath) {
+                    if self.explorer.remote?.hasSeenControlSocket == true {
                         timer.invalidate()
                         self.sftpTimer = nil
                         session.authenticated()
