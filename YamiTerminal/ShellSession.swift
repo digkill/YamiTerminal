@@ -88,20 +88,40 @@ enum ShellSession {
 
     static func changeDirectoryCommand(path: String, shell: String) -> String? {
         guard path.hasPrefix("/") else { return nil }
-        let shellName = URL(fileURLWithPath: shell).resolvingSymlinksInPath().lastPathComponent
-        if ["zsh", "bash", "sh", "ksh"].contains(shellName) {
-            // ANSI-C quoting keeps control bytes out of the PTY input and disables expansions.
-            var literal = ""
-            for scalar in path.unicodeScalars {
-                switch scalar.value {
-                case 39: literal += "\\'"
-                case 92: literal += "\\\\"
-                case 0...31, 127: literal += String(format: "\\%03o", scalar.value)
-                default: literal.unicodeScalars.append(scalar)
+        if supportsANSIQuoting(shell) { return "\\cd -- " + ansiQuotedPath(path) }
+        return backslashQuotedPath(path).map { "\\cd " + $0 }
+    }
+
+    private static func supportsANSIQuoting(_ shell: String) -> Bool {
+        let name = URL(fileURLWithPath: shell).resolvingSymlinksInPath().lastPathComponent
+        return ["zsh", "bash", "sh", "ksh"].contains(name)
+    }
+
+    private static func ansiQuotedPath(_ path: String) -> String {
+        var literal = ""
+        for scalar in path.unicodeScalars {
+            switch scalar.value {
+            case 39: literal += "\\'"
+            case 92: literal += "\\\\"
+            default:
+                if CharacterSet.controlCharacters.contains(scalar) {
+                    for byte in String(scalar).utf8 { literal += String(format: "\\%03o", byte) }
+                } else {
+                    literal.unicodeScalars.append(scalar)
                 }
             }
-            return "\\cd -- $'\(literal)'"
         }
+        return "$'\(literal)'"
+    }
+
+    static func droppedPathArgument(_ path: String, shell: String?) -> String? {
+        guard path.hasPrefix("/"), !path.utf8.contains(0) else { return nil }
+        if let argument = backslashQuotedPath(path) { return argument }
+        guard let shell, supportsANSIQuoting(shell) else { return nil }
+        return ansiQuotedPath(path)
+    }
+
+    private static func backslashQuotedPath(_ path: String) -> String? {
         // Backslash quoting works for ordinary absolute paths in fish and csh too.
         guard path.rangeOfCharacter(from: .controlCharacters) == nil else { return nil }
         let plain = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "/._-"))
@@ -110,7 +130,7 @@ enum ShellSession {
             if !plain.contains(scalar) { literal += "\\" }
             literal.unicodeScalars.append(scalar)
         }
-        return "\\cd " + literal
+        return literal
     }
 
 

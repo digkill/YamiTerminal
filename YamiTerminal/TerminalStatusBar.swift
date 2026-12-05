@@ -59,13 +59,14 @@ final class TerminalStatusBar: NSView {
     private let history = NSButton()
     private let activityIcon = NSImageView()
     private let path = DirectoryPathControl()
-    weak var controller: TerminalWindowController? {
+    weak var controller: TerminalPaneController? {
         didSet { path.controller = controller }
     }
     private let process = NSTextField(labelWithString: "")
     private let grid = NSTextField(labelWithString: "")
     private var lastActivity: Activity?
     private var preferences = AppearancePreferences()
+    var highlightsPane = false { didSet { needsDisplay = true } }
     private var surface = NSColor.windowBackgroundColor
     private var rule = NSColor.separatorColor
 
@@ -280,14 +281,15 @@ final class TerminalStatusBar: NSView {
     override func draw(_ dirtyRect: NSRect) {
         surface.setFill()
         dirtyRect.fill()
-        rule.setFill()
+        (highlightsPane ? NSColor.controlAccentColor : rule).setFill()
         let pixel = 1 / (window?.backingScaleFactor ?? 1)
-        NSRect(x: 0, y: bounds.maxY - pixel, width: bounds.width, height: pixel).fill()
+        let thickness = highlightsPane ? 2 : pixel
+        NSRect(x: 0, y: bounds.maxY - thickness, width: bounds.width, height: thickness).fill()
     }
 }
 
 private final class DirectoryPathControl: NSPathControl {
-    weak var controller: TerminalWindowController?
+    weak var controller: TerminalPaneController?
 
     override func menu(for event: NSEvent) -> NSMenu? {
         let point = convert(event.locationInWindow, from: nil)

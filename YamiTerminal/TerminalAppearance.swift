@@ -79,6 +79,19 @@ struct AppearancePreferences: Codable, Equatable {
     var theme = TerminalTheme.mocha
     private var profiles: [String: ThemeSettings] = [:]
 
+    var highlightFolders = false
+    var showFileIcons = false
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        theme = try values.decode(TerminalTheme.self, forKey: .theme)
+        profiles = try values.decode([String: ThemeSettings].self, forKey: .profiles)
+        highlightFolders = try values.decodeIfPresent(Bool.self, forKey: .highlightFolders) ?? false
+        showFileIcons = try values.decodeIfPresent(Bool.self, forKey: .showFileIcons) ?? false
+    }
+
     var profile: ThemeSettings {
         get { profiles[theme.rawValue] ?? theme.defaultProfile }
         set { profiles[theme.rawValue] = newValue }

@@ -2,7 +2,7 @@ import AppKit
 import SwiftTerm
 
 enum ApplicationMenu {
-    static func make(delegate: AppDelegate) -> NSMenu {
+    @MainActor static func make(delegate: AppDelegate) -> NSMenu {
         let bar = NSMenu()
         func menu(_ title: String) -> NSMenu {
             let item = bar.addItem(withTitle: title, action: nil, keyEquivalent: "")
@@ -13,6 +13,7 @@ enum ApplicationMenu {
 
         let app = menu("Yami Terminal")
         app.addItem(withTitle: String(localized: "About Yami Terminal"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        app.addItem(withTitle: String(localized: "Check for Updates…"), action: #selector(UpdateChecker.checkForUpdates(_:)), keyEquivalent: "").target = delegate.updateChecker
         let support = app.addItem(withTitle: String(localized: "Support the Project…"), action: #selector(AppDelegate.showProjectSupport(_:)), keyEquivalent: "")
         support.target = delegate
         support.image = NSImage(systemSymbolName: "heart", accessibilityDescription: nil)
@@ -34,10 +35,15 @@ enum ApplicationMenu {
         chooser.keyEquivalentModifierMask = [.command, .option]
         chooser.target = delegate
         file.addItem(.separator())
-        let finder = file.addItem(withTitle: String(localized: "Open in Finder"), action: #selector(TerminalWindowController.openDirectoryInFinder(_:)), keyEquivalent: "o")
+        let finder = file.addItem(withTitle: String(localized: "Open in Finder"), action: #selector(TerminalPaneController.openDirectoryInFinder(_:)), keyEquivalent: "o")
         finder.keyEquivalentModifierMask = [.command, .shift]
         file.addItem(.separator())
-        file.addItem(withTitle: String(localized: "Close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        file.addItem(withTitle: String(localized: "Close"), action: #selector(AppDelegate.closeSelection(_:)), keyEquivalent: "w").target = delegate
+
+        let workspaces = menu(String(localized: "Workspaces"))
+        delegate.workspaceMenu = workspaces
+        workspaces.delegate = delegate
+        delegate.populateWorkspaces(workspaces)
 
         let profiles = menu("SSH")
         profiles.delegate = delegate
@@ -50,17 +56,26 @@ enum ApplicationMenu {
         edit.addItem(.separator())
         let find = edit.addItem(withTitle: String(localized: "menu.find", defaultValue: "Find…"), action: #selector(TerminalView.performFindPanelAction(_:)), keyEquivalent: "f")
         find.tag = Int(NSFindPanelAction.showFindPanel.rawValue)
-        edit.addItem(withTitle: String(localized: "Clear Scrollback"), action: #selector(TerminalWindowController.clearHistory(_:)), keyEquivalent: "k")
+        edit.addItem(withTitle: String(localized: "Clear Scrollback"), action: #selector(TerminalPaneController.clearHistory(_:)), keyEquivalent: "k")
 
         let view = menu(String(localized: "View"))
-        view.addItem(withTitle: String(localized: "Show File Explorer"), action: #selector(TerminalWindowController.toggleExplorer(_:)), keyEquivalent: "b")
+        let palette = view.addItem(withTitle: String(localized: "Command Palette"), action: #selector(TerminalWindowController.showCommandPalette(_:)), keyEquivalent: "p")
+        palette.keyEquivalentModifierMask = [.command, .shift]
         view.addItem(.separator())
-        view.addItem(withTitle: String(localized: "Increase Font Size"), action: #selector(TerminalWindowController.zoomIn(_:)), keyEquivalent: "+")
-        let alsoZoom = view.addItem(withTitle: String(localized: "Increase Font Size"), action: #selector(TerminalWindowController.zoomIn(_:)), keyEquivalent: "=")
+        view.addItem(withTitle: String(localized: "Split Side by Side"), action: #selector(TerminalWindowController.splitSideBySide(_:)), keyEquivalent: "d")
+        let topBottom = view.addItem(withTitle: String(localized: "Split Top and Bottom"), action: #selector(TerminalWindowController.splitTopAndBottom(_:)), keyEquivalent: "d")
+        topBottom.keyEquivalentModifierMask = [.command, .shift]
+        let switchPane = view.addItem(withTitle: String(localized: "Switch Pane"), action: #selector(TerminalWindowController.switchPane(_:)), keyEquivalent: "]")
+        switchPane.keyEquivalentModifierMask = [.command, .option]
+        view.addItem(.separator())
+        view.addItem(withTitle: String(localized: "Show File Explorer"), action: #selector(TerminalPaneController.toggleExplorer(_:)), keyEquivalent: "b")
+        view.addItem(.separator())
+        view.addItem(withTitle: String(localized: "Increase Font Size"), action: #selector(TerminalPaneController.zoomIn(_:)), keyEquivalent: "+")
+        let alsoZoom = view.addItem(withTitle: String(localized: "Increase Font Size"), action: #selector(TerminalPaneController.zoomIn(_:)), keyEquivalent: "=")
         alsoZoom.isHidden = true
         alsoZoom.allowsKeyEquivalentWhenHidden = true
-        view.addItem(withTitle: String(localized: "Decrease Font Size"), action: #selector(TerminalWindowController.zoomOut(_:)), keyEquivalent: "-")
-        view.addItem(withTitle: String(localized: "Default Font Size"), action: #selector(TerminalWindowController.resetZoom(_:)), keyEquivalent: "0")
+        view.addItem(withTitle: String(localized: "Decrease Font Size"), action: #selector(TerminalPaneController.zoomOut(_:)), keyEquivalent: "-")
+        view.addItem(withTitle: String(localized: "Default Font Size"), action: #selector(TerminalPaneController.resetZoom(_:)), keyEquivalent: "0")
         view.addItem(.separator())
         let full = view.addItem(withTitle: String(localized: "Full Screen"), action: #selector(NSWindow.toggleFullScreen(_:)), keyEquivalent: "f")
         full.keyEquivalentModifierMask = [.command, .control]

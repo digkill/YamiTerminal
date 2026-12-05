@@ -15,6 +15,42 @@ final class ShellView: LocalProcessTerminalView {
     var localLinkDirectory: (() -> URL?)?
     private var reservedCommandClick = false
 
+    var fileDropShell: String?
+
+    private func droppedArguments(_ sender: NSDraggingInfo) -> String? {
+        guard process.running, sender.draggingSourceOperationMask.contains(.copy),
+              let items = sender.draggingPasteboard.pasteboardItems, !items.isEmpty else { return nil }
+        var arguments: [String] = []
+        for item in items {
+            let path: String
+            if let explorerPath = item.string(forType: FolderExplorer.itemType) {
+                path = explorerPath
+            } else if let value = item.string(forType: .fileURL),
+                      let url = URL(string: value), url.isFileURL,
+                      let fileURL = (url as NSURL).filePathURL {
+                path = fileURL.path
+            } else { return nil }
+            guard let argument = ShellSession.droppedPathArgument(path, shell: fileDropShell) else { return nil }
+            arguments.append(argument)
+        }
+        return arguments.joined(separator: " ") + " "
+    }
+
+    override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        droppedArguments(sender) == nil ? [] : .copy
+    }
+
+    override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        guard let text = droppedArguments(sender) else { return false }
+        window?.makeFirstResponder(self)
+        var bytes = Array(text.utf8)
+        if getTerminal().bracketedPasteMode {
+            bytes = EscapeSequences.bracketedPasteStart + bytes + EscapeSequences.bracketedPasteEnd
+        }
+        send(data: bytes[...])
+        return true
+    }
+
     override func mouseDown(with event: NSEvent) {
         // A Command-click belongs to the terminal even when the TUI requests mouse events.
         if allowMouseReporting && event.modifierFlags.contains(.command) {
@@ -97,12 +133,13 @@ final class ShellView: LocalProcessTerminalView {
         if linkHighlightMode != mode { linkHighlightMode = mode }
         onShellOutput?()
         keywordOverlay.needsDisplay = true
+        (superview as? ShellViewport)?.refreshDecorations()
     }
 
     private var appliedTheme: TerminalTheme?
 
     private let keywordOverlay = KeywordOverlay()
-    private var preferences = AppearancePreferences()
+    private(set) var preferences = AppearancePreferences()
     private var keywords = KeywordHighlights(ThemeSettings().keywords)
     private var highlightColor = NSColor.controlAccentColor
     var paintsWindowBackground = true
@@ -128,6 +165,7 @@ final class ShellView: LocalProcessTerminalView {
         preferences = newPreferences
         let selectedFont = preferences.font(zoom: zoom)
         if font != selectedFont { font = selectedFont }
+        (superview as? ShellViewport)?.updateDecorations()
         updateColors()
     }
 
@@ -146,22 +184,26 @@ final class ShellView: LocalProcessTerminalView {
         highlightColor = colors.highlight
         if paintsWindowBackground { window?.backgroundColor = colors.background }
         keywordOverlay.needsDisplay = true
+        (superview as? ShellViewport)?.refreshDecorations()
         needsDisplay = true
     }
 
     override func scrolled(source: TerminalView, position: Double) {
         super.scrolled(source: source, position: position)
         keywordOverlay.needsDisplay = true
+        (superview as? ShellViewport)?.refreshDecorations()
     }
 
     override func rangeChanged(source: TerminalView, startY: Int, endY: Int) {
         super.rangeChanged(source: source, startY: startY, endY: endY)
         keywordOverlay.needsDisplay = true
+        (superview as? ShellViewport)?.refreshDecorations()
     }
 
     override func selectionChanged(source: Terminal) {
         super.selectionChanged(source: source)
         keywordOverlay.needsDisplay = true
+        (superview as? ShellViewport)?.refreshDecorations()
     }
 
     fileprivate func drawHighlights(_ dirtyRect: NSRect) {

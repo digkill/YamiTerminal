@@ -138,6 +138,17 @@ final class SFTPClient {
         }
     }
 
+    func directoryContents(at input: String, relativeTo current: String) throws -> (path: String, entries: [RemoteEntry]) {
+        guard !input.isEmpty, !input.utf8.contains(0) else { throw CocoaError(.fileReadInvalidFileName) }
+        let path: String
+        if input == "~" { path = "." }
+        else if input.hasPrefix("~/") { path = "./" + String(input.dropFirst(2)) }
+        else if input.hasPrefix("/") { path = input }
+        else { path = (current == "/" ? "/" : current + "/") + input }
+        let canonical = try realPath(path)
+        return (canonical, try list(canonical))
+    }
+
     private func realPath(_ path: String) throws -> String {
         var reply = try request(16, expecting: 104) { $0.putPath(path) }
         guard try reply.number() == 1, let name = String(data: try reply.string(), encoding: .utf8),

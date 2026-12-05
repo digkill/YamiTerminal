@@ -6,6 +6,9 @@ final class FileIcons {
     struct Icon {
         let image: NSImage
         let tint: NSColor
+        let path: CGPath
+
+        func draw(in rect: NSRect) { FileIcons.draw(path, in: rect, color: tint) }
     }
 
     private struct Definition: Decodable {
@@ -47,6 +50,10 @@ final class FileIcons {
         font = CTFontCreateWithGraphicsFont(face, 16, nil, nil)
     }
 
+    func hasKnownIcon(for name: String) -> Bool {
+        associations.identifier(for: name) != associations.file
+    }
+
     func icon(for name: String) -> Icon? {
         let id = associations.identifier(for: name)
         if let icon = cache[id] { return icon }
@@ -58,16 +65,7 @@ final class FileIcons {
         let bounds = path.boundingBoxOfPath
         guard bounds.width > 0, bounds.height > 0 else { return nil }
         let image = NSImage(size: NSSize(width: 16, height: 16), flipped: false) { rect in
-            guard let context = NSGraphicsContext.current?.cgContext else { return false }
-            let scale = min((rect.width - 1) / bounds.width, (rect.height - 1) / bounds.height)
-            context.saveGState()
-            context.translateBy(x: rect.midX, y: rect.midY)
-            context.scaleBy(x: scale, y: scale)
-            context.translateBy(x: -bounds.midX, y: -bounds.midY)
-            context.setFillColor(NSColor.black.cgColor)
-            context.addPath(path)
-            context.fillPath()
-            context.restoreGState()
+            Self.draw(path, in: rect, color: .black)
             return true
         }
         image.isTemplate = true
@@ -75,8 +73,22 @@ final class FileIcons {
             let dark = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
             return (dark ? definition.dark : definition.light).map(NSColor.init(rgb:)) ?? .labelColor
         }
-        let icon = Icon(image: image, tint: tint)
+        let icon = Icon(image: image, tint: tint, path: path)
         cache[id] = icon
         return icon
+    }
+
+    private static func draw(_ path: CGPath, in rect: NSRect, color: NSColor) {
+        guard let context = NSGraphicsContext.current?.cgContext else { return }
+        let bounds = path.boundingBoxOfPath
+        let scale = min((rect.width - 1) / bounds.width, (rect.height - 1) / bounds.height)
+        context.saveGState()
+        context.translateBy(x: rect.midX, y: rect.midY)
+        context.scaleBy(x: scale, y: scale)
+        context.translateBy(x: -bounds.midX, y: -bounds.midY)
+        context.setFillColor(color.cgColor)
+        context.addPath(path)
+        context.fillPath()
+        context.restoreGState()
     }
 }

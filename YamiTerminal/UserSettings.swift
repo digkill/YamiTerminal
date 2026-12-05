@@ -45,6 +45,11 @@ final class UserSettings {
         set { update(["language": newValue ?? "system"]) }
     }
 
+    var followRemoteDirectory: Bool {
+        get { values["followRemoteDirectory"] as? Bool ?? true }
+        set { update(["followRemoteDirectory": newValue]) }
+    }
+
     var explorerVisible: Bool { values["explorerVisible"] as? Bool ?? false }
     var explorerWidth: CGFloat? {
         guard let width = values["explorerWidth"] as? Double, width.isFinite, width > 0 else { return nil }

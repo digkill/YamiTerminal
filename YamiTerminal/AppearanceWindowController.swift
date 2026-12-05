@@ -109,6 +109,10 @@ private struct AppearanceSettingsView: View {
                 } footer: {
                     Text("Separate words with spaces or commas. Matching is case-sensitive.")
                 }
+                Section("Experimental") {
+                    Toggle("Highlight standard folder names", isOn: $store.preferences.highlightFolders)
+                    Toggle("Show file icons by extension", isOn: $store.preferences.showFileIcons)
+                }
             }
             .formStyle(.grouped)
             Divider()
@@ -125,13 +129,13 @@ private struct AppearanceSettingsView: View {
 private struct TerminalPreview: NSViewRepresentable {
     let preferences: AppearancePreferences
 
-    func makeNSView(context: Context) -> ShellView {
+    func makeNSView(context: Context) -> ShellViewport {
         let view = ShellView(frame: NSRect(x: 0, y: 0, width: 480, height: 65))
         view.paintsWindowBackground = false
         view.apply(preferences)
-        view.feed(text: "\u{1b}[?25l% if test -d \"$HOME\"; then\r\n    echo \"ready\"  # project status\r\n  fi\r\n  WARN 2   ERROR 1")
-        return view
+        view.feed(text: "\u{1b}[?25l% if test -d \"$HOME\"; then\r\n    echo \"ready\"  # project status\r\n  fi\r\nDocuments   main.swift   WARN 2   ERROR 1")
+        return ShellViewport(frame: view.frame, shell: view, inset: 0)
     }
 
-    func updateNSView(_ view: ShellView, context: Context) { view.apply(preferences) }
+    func updateNSView(_ view: ShellViewport, context: Context) { view.shell.apply(preferences) }
 }

@@ -10,6 +10,8 @@ Yami Terminal is a native terminal for macOS 14 and later. Open a local shell or
 
 To build from source, open `YamiTerminal.xcodeproj` in Xcode, select the **YamiTerminal** scheme and **My Mac**, then press **⌘R**. Xcode downloads the dependencies on the first build. If Xcode asks for permission to run `SwiftTermBuildInfoPlugin`, the plugin generates version information for SwiftTerm.
 
+Choose **Yami Terminal → Check for Updates…** to compare your installed version with the latest stable tag that has a DMG on yamiterm.com. On Apple Silicon, the download button opens the disk image in your browser. Open the DMG and drag Yami Terminal into Applications to install it.
+
 ## Settings and language
 
 Yami Terminal saves your interface language, theme, per-theme fonts and colors, and File Explorer visibility and width in `~/.yami-terminal/settings.json`. Drag the divider to resize the explorer. New local and SSH tabs use the most recent layout, even after you restart the app. When you upgrade from a version that stored appearance and language preferences in macOS defaults, Yami Terminal imports them on first launch.
@@ -26,11 +28,15 @@ Open **Yami Terminal → Settings…** (**⌘,**) to change the monospaced font,
 
 Add words such as `ERROR` or `WARN` to the keyword list to highlight them in regular terminal output. Matching is case-sensitive and applies to whole words. Full-screen programs that use the alternate screen, such as Vim, control their own highlighting.
 
+Under **Settings → Experimental**, enable **Highlight standard folder names** or **Show file icons by extension**. Both start off. Try `ls` or `ls -l` in a local or SSH session. Yami recognizes names such as `Downloads` and `src` in the visible text and draws the same Seti file icons as File Explorer. The marks are visual and stay out of copied text.
+
 ## Inline images and links
 
 Programs that support the Kitty graphics protocol, including Codex CLI, can display images directly in the terminal. Each local tab sets `KITTY_WINDOW_ID` to its window number so Codex can detect support.
 
 Click a web link or file path in regular output to open it. In an interactive program that handles mouse input, use **⌘-click** to open the link with macOS. In local tabs, relative file paths resolve from the shell’s working directory.
+
+Drag files or folders from Finder or File Explorer into the terminal to insert their full paths at the cursor. For example, type `ls -l `, drop two files, then press Return. Each path is escaped as a separate argument. Dragging from an SFTP explorer inserts the server path.
 
 ## Keyboard shortcuts
 
@@ -40,7 +46,10 @@ Click a web link or file path in regular output to open it. In an interactive pr
 | ⌘⌥T | Choose the type of tab to open |
 | ⌘T | Open a local tab in the active shell’s working directory |
 | ⌘⇧T | Open a new SSH tab |
-| ⌘W | Close the tab or window |
+| ⌘⇧P | Search menu commands and saved SSH profiles. Use ↑/↓ to select, Return to run, or Esc to dismiss. |
+| ⌘D / ⌘⇧D | Split the tab side by side / top and bottom |
+| ⌘⌥] | Focus the other pane |
+| ⌘W | Close the focused pane, or the tab if it has one pane |
 | ⌃Tab / ⌃⇧Tab | Switch to the next or previous tab |
 | ⌘C / ⌘V | Copy the selection or paste |
 | ⌃C | Interrupt the current command |
@@ -50,7 +59,15 @@ Click a web link or file path in regular output to open it. In an interactive pr
 | ⌘K | Clear scrollback |
 | ⌘+ / ⌘− / ⌘0 | Increase, decrease, or reset the font size |
 
+A tab can hold two independent sessions. Split a local shell to open a second shell in its current directory. Splitting an SSH session opens a separate connection using the same profile. Click a pane to focus it. The accent line above its status bar shows where keyboard input goes.
+
 The tab bar is visible from the first window. Click **+** to choose a local or SSH tab. After a connection closes or a shell exits, its output stays in the tab so you can read or copy it.
+
+## Workspaces
+
+Choose **Workspaces → Save Workspace…** to name the layout of the current window. Yami remembers tab order, local working directories, files opened in nano, saved SSH profiles, split positions, the active pane and tab, and which file explorers are visible.
+
+Open a saved name from **Workspaces** or search for it with **⌘⇧P**. Yami opens the layout in a separate window with fresh shell and SSH sessions. Workspaces in the default folder `~/.yami-terminal/workspaces/` appear in the menu. Use **Open Workspace…** for a JSON file saved elsewhere. SSH entries refer to profiles by ID. Passwords and key passphrases stay in Keychain when saved.
 
 ## SSH profiles and jump hosts
 
@@ -68,8 +85,12 @@ Click **↻** in the SSH tab header to reconnect the terminal and its SFTP explo
 
 In an SSH tab, press **⌘B** to browse the server from its root directory (`/`). File Explorer uses the SFTP subsystem of the tab’s existing SSH connection.
 
-- **Download** a file by double-clicking it and choosing a local destination.
-- **Upload** a file by selecting a remote folder and clicking the up-arrow button, or by using the folder’s context menu. If a file with the same name already exists on the server, the upload stops and the existing file stays intact.
+Use **Go to Folder** in the explorer toolbar or context menu to enter a remote path. Relative paths start at the displayed folder. Use `~` for the SFTP home directory. This changes only the explorer.
+
+The folder button also offers **Follow Terminal Folder** (on by default) and **Show Terminal Folder** for a one-time jump. Yami follows the directory reported by the remote shell via OSC 7. To keep browsing a different folder, turn following off. If your shell doesn’t report its directory, you can still enter a path manually. For Bash or zsh, you can copy [the optional shell hook](extras/yami-osc7.sh) to `~/.yami-osc7.sh` on the server and add `source ~/.yami-osc7.sh` to the remote `~/.bashrc` or `~/.zshrc`.
+
+- **Download** one or more files by dragging them from the SFTP tree to a Finder folder or the desktop. Double-click a single file to choose a destination in a save dialog.
+- **Upload** one or more files by dragging them from Finder onto a remote folder, or onto empty space to use the displayed directory. You can also use the up-arrow button or the context menu. Files are sent in order. A failure stops the remaining uploads in that batch. If a file with the same name already exists on the server, the upload stops and the existing file stays intact.
 - **Rename** the selected file or folder with **Return** or the context menu. Drag files into a folder to move them within the connection. Hold **⌥ Option** while dragging to copy. If a copy’s name is already in use, it gets a numbered name.
 - **Delete** a remote item with **Delete from Server…** in the context menu or **⌘⌫**. The confirmation dialog shows the server and path. Deleting a folder removes its contents, including hidden files. Deleting a symbolic link removes the link itself.
 
@@ -96,7 +117,7 @@ Use the back and forward arrows beside the path to revisit directories in the cu
 - `TerminalAppearance.swift` defines themes and their defaults. `TerminalProfile.swift` applies them and sets the initial 80×24 grid and scrollback depth.
 - `ApplicationMenu.swift` defines menus and keyboard shortcuts. The **Support the Project…** menu item opens the project’s DonationAlerts page in the default browser. Its destination is set by `donationURL` in `AppDelegate.swift`.
 - `ShellSession.swift` selects the shell from the macOS user account and builds its environment.
-- `TerminalWindowController.swift` connects the window, terminal view, and process. `AppDelegate.swift` creates windows and tabs.
+- `TerminalWindowController.swift` manages panes in a tab. `TerminalPaneController.swift` connects each terminal view to its process, file explorer, and status bar. `AppDelegate.swift` creates windows and tabs.
 
 Configure your prompt, aliases, and completions in your shell’s startup files. Interactive zsh usually reads `~/.zshrc`.
 

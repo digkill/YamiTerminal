@@ -8,6 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		38BE40DE611CF6FFFF89253A /* TerminalWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 131CBA87965099C282EAB376 /* TerminalWindowController.swift */; };
+		CA5E10000000000000000001 /* CommandPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA5E10000000000000000002 /* CommandPalette.swift */; };
+		CA5E20000000000000000001 /* Workspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA5E20000000000000000002 /* Workspace.swift */; };
+		CA5E30000000000000000001 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA5E30000000000000000002 /* UpdateChecker.swift */; };
+		D5F715480000000000000001 /* TerminalPaneController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5F715480000000000000002 /* TerminalPaneController.swift */; };
 		4C6A909BCF1A4953BB741327 /* TerminalStatusBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6A909BCF1A4953BB741328 /* TerminalStatusBar.swift */; };
 		42FD3BA1D4644D3583459E31 /* DirectoryHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42FD3BA1D4644D3583459E32 /* DirectoryHistory.swift */; };
 		BE4285BC2C1748449D912C01 /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE4285BC2C1748449D912C02 /* UserSettings.swift */; };
@@ -27,6 +31,7 @@
 		B80000000000000000000002 /* AppearanceWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B80000000000000000000001 /* AppearanceWindowController.swift */; };
 		B80000000000000000000012 /* TerminalAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = B80000000000000000000011 /* TerminalAppearance.swift */; };
 		B80000000000000000000022 /* KeywordHighlights.swift in Sources */ = {isa = PBXBuildFile; fileRef = B80000000000000000000021 /* KeywordHighlights.swift */; };
+		CA5E41000000000000000001 /* ListingDecorations.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA5E41000000000000000002 /* ListingDecorations.swift */; };
 		BA9B96C2E06F2A9B96B1DD36 /* ApplicationMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B676067CB8E8C3DF9327662 /* ApplicationMenu.swift */; };
 		BBD92A49FC8F7970E640EE04 /* SwiftTerm-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = D6E68AB2BC2010FFF67E5F32 /* SwiftTerm-LICENSE.txt */; };
 		AB14E10BD5CA440457EF013B /* Catppuccin-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = AB14E10BD5CA440457EF013C /* Catppuccin-LICENSE.txt */; };
@@ -40,6 +45,10 @@
 /* Begin PBXFileReference section */
 		033C5C9DE264346132602129 /* Yami Terminal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Yami Terminal.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		131CBA87965099C282EAB376 /* TerminalWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalWindowController.swift; sourceTree = "<group>"; };
+		CA5E10000000000000000002 /* CommandPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandPalette.swift; sourceTree = "<group>"; };
+		CA5E20000000000000000002 /* Workspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workspace.swift; sourceTree = "<group>"; };
+		CA5E30000000000000000002 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		D5F715480000000000000002 /* TerminalPaneController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalPaneController.swift; sourceTree = "<group>"; };
 		4C6A909BCF1A4953BB741328 /* TerminalStatusBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalStatusBar.swift; sourceTree = "<group>"; };
 		42FD3BA1D4644D3583459E32 /* DirectoryHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectoryHistory.swift; sourceTree = "<group>"; };
 		BE4285BC2C1748449D912C02 /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
@@ -61,6 +70,7 @@
 		B80000000000000000000001 /* AppearanceWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceWindowController.swift; sourceTree = "<group>"; };
 		B80000000000000000000011 /* TerminalAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalAppearance.swift; sourceTree = "<group>"; };
 		B80000000000000000000021 /* KeywordHighlights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeywordHighlights.swift; sourceTree = "<group>"; };
+		CA5E41000000000000000002 /* ListingDecorations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingDecorations.swift; sourceTree = "<group>"; };
 		C72231FC56F3D7AF336E7469 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D6E68AB2BC2010FFF67E5F32 /* SwiftTerm-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SwiftTerm-LICENSE.txt"; sourceTree = "<group>"; };
 		AB14E10BD5CA440457EF013C /* Catppuccin-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Catppuccin-LICENSE.txt"; sourceTree = "<group>"; };
@@ -96,6 +106,7 @@
 				A70000000000000000000011 /* Localizable.xcstrings */,
 				A70000000000000000000001 /* InterfaceLanguage.swift */,
 				B80000000000000000000021 /* KeywordHighlights.swift */,
+				CA5E41000000000000000002 /* ListingDecorations.swift */,
 				B80000000000000000000011 /* TerminalAppearance.swift */,
 				B80000000000000000000001 /* AppearanceWindowController.swift */,
 				9B676067CB8E8C3DF9327662 /* ApplicationMenu.swift */,
@@ -108,6 +119,10 @@
 				DCA30F6944A74A7192EBF02C /* Seti */,
 				6AF58FAA679F1CBB89A20F42 /* TerminalProfile.swift */,
 				131CBA87965099C282EAB376 /* TerminalWindowController.swift */,
+				CA5E10000000000000000002 /* CommandPalette.swift */,
+				CA5E20000000000000000002 /* Workspace.swift */,
+				CA5E30000000000000000002 /* UpdateChecker.swift */,
+				D5F715480000000000000002 /* TerminalPaneController.swift */,
 				4C6A909BCF1A4953BB741328 /* TerminalStatusBar.swift */,
 				42FD3BA1D4644D3583459E32 /* DirectoryHistory.swift */,
 				BE4285BC2C1748449D912C02 /* UserSettings.swift */,
@@ -219,6 +234,10 @@
 				BE9CC64A7C6C987A59C1BC49 /* ShellSession.swift in Sources */,
 				CFE647DC6415FD798763AB96 /* TerminalProfile.swift in Sources */,
 				38BE40DE611CF6FFFF89253A /* TerminalWindowController.swift in Sources */,
+				CA5E10000000000000000001 /* CommandPalette.swift in Sources */,
+				CA5E20000000000000000001 /* Workspace.swift in Sources */,
+				CA5E30000000000000000001 /* UpdateChecker.swift in Sources */,
+				D5F715480000000000000001 /* TerminalPaneController.swift in Sources */,
 				4C6A909BCF1A4953BB741327 /* TerminalStatusBar.swift in Sources */,
 				42FD3BA1D4644D3583459E31 /* DirectoryHistory.swift in Sources */,
 				BE4285BC2C1748449D912C01 /* UserSettings.swift in Sources */,
@@ -232,6 +251,7 @@
 				4493C187CDAE63E10CFAF752 /* main.swift in Sources */,
 				A70000000000000000000002 /* InterfaceLanguage.swift in Sources */,
 				B80000000000000000000022 /* KeywordHighlights.swift in Sources */,
+				CA5E41000000000000000001 /* ListingDecorations.swift in Sources */,
 				B80000000000000000000012 /* TerminalAppearance.swift in Sources */,
 				B80000000000000000000002 /* AppearanceWindowController.swift in Sources */,
 			);
@@ -309,7 +329,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 39CP3623CD;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -321,7 +341,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.11.1;
+				MARKETING_VERSION = 0.12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.mediarise.YamiTerminal;
 				PRODUCT_NAME = "Yami Terminal";
 				SDKROOT = macosx;
@@ -339,7 +359,7 @@
 				DEVELOPMENT_TEAM = 39CP3623CD;
 				ENABLE_HARDENED_RUNTIME = YES;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -351,7 +371,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.11.1;
+				MARKETING_VERSION = 0.12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.mediarise.YamiTerminal;
 				PRODUCT_NAME = "Yami Terminal";
 				SDKROOT = macosx;

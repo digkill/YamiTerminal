@@ -1,6 +1,8 @@
 import AppKit
 
-final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemValidation {
+    @MainActor lazy var updateChecker = UpdateChecker()
+    weak var workspaceMenu: NSMenu?
     private var sessions: [TerminalWindowController] = []
     private lazy var settings = AppearanceWindowController()
     private var cascadePoint = NSPoint.zero
@@ -40,6 +42,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         openSession(tabOf: sourceSession(sender))
     }
 
+    @objc func closeSelection(_ sender: Any?) {
+        if let tab = NSApp.keyWindow?.windowController as? TerminalWindowController {
+            tab.closeSelection(sender)
+        } else {
+            NSApp.keyWindow?.performClose(sender)
+        }
+    }
+
+    func validateMenuItem(_ item: NSMenuItem) -> Bool {
+        if item.action == #selector(saveWorkspace(_:)) {
+            return sourceSession(nil) != nil && NSApp.keyWindow?.attachedSheet == nil
+        }
+        guard item.action == #selector(closeSelection(_:)) else { return true }
+        let window = NSApp.keyWindow
+        let tab = window?.windowController as? TerminalWindowController
+        item.title = tab?.isSplit == true ? String(localized: "Close Pane") : String(localized: "Close")
+        return window?.styleMask.contains(.closable) == true && window?.attachedSheet == nil
+    }
+
     private func sourceSession(_ sender: Any?) -> TerminalWindowController? {
         (sender as? NSMenuItem)?.representedObject as? TerminalWindowController
             ?? NSApp.keyWindow?.windowController as? TerminalWindowController
@@ -58,6 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
+        if menu === workspaceMenu { populateWorkspaces(menu); return }
         // The SSH menu is rebuilt on opening, including changes saved in another window.
         menu.removeAllItems()
         menu.addItem(withTitle: String(localized: "New SSH Tab…"), action: #selector(newSSHTab(_:)), keyEquivalent: "").target = self
@@ -129,19 +151,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.popUp(positioning: view == nil ? nil : menu.items.first, at: point, in: view)
     }
 
-    private func openSession(tabOf parent: TerminalWindowController?, target: SessionTarget = .local) {
+    @discardableResult
+    private func openSession(tabOf parent: TerminalWindowController?, target: SessionTarget = .local,
+                             directory requestedDirectory: URL? = nil, explorerVisible: Bool = UserSettings.shared.explorerVisible) -> TerminalWindowController {
         let home = FileManager.default.homeDirectoryForCurrentUser
         let candidate: URL
-        if case .editor(let file) = target {
+        if let requestedDirectory {
+            candidate = requestedDirectory
+        } else if case .editor(let file) = target {
             candidate = file.deletingLastPathComponent()
-        } else if target.isLocal, let parent, parent.target.isLocal {
-            candidate = parent.currentDirectory
+        } else if target.isLocal, let parent, parent.activePane.target.isLocal {
+            candidate = parent.activePane.currentDirectory
         } else {
             candidate = home
         }
         let directory = (try? candidate.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true ? candidate : home
         let session = TerminalWindowController(directory: directory, target: target)
-        guard let window = session.window else { return }
+        let window = session.window!
         sessions.append(session)
         session.onClose = { [weak self, weak session] in
             self?.sessions.removeAll { $0 === session }
@@ -168,7 +194,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         window.makeKeyAndOrderFront(nil)
         window.tabbingMode = .automatic
         if window.tabGroup?.isTabBarVisible != true { window.toggleTabBar(nil) }
-        session.start()
+        session.start(explorerVisible: explorerVisible)
+        return session
+    }
+
+    @discardableResult
+    func restoreWorkspace(_ workspace: Workspace) throws -> [TerminalWindowController] {
+        try workspace.validate()
+        let profiles = workspace.sshProfileIDs.isEmpty ? [] : try SSHProfiles.shared.all()
+        // Resolve every path and profile before opening the first window.
+        let targets = try workspace.tabs.map { tab in try tab.panes.map { try $0.resolve(profiles: profiles) } }
+        var restored: [TerminalWindowController] = []
+        for (tab, locations) in zip(workspace.tabs, targets) {
+            let first = locations[0]
+            let session = openSession(tabOf: restored.last, target: first.target, directory: first.directory,
+                                      explorerVisible: tab.panes[0].explorerVisible)
+            if restored.isEmpty, let size = workspace.windowSize, let window = session.window,
+               let screen = window.screen {
+                let maximum = window.contentRect(forFrameRect: screen.visibleFrame).size
+                window.setContentSize(NSSize(width: min(size.width, maximum.width), height: min(size.height, maximum.height)))
+                window.setFrame(window.constrainFrameRect(window.frame, to: screen), display: true)
+            }
+            if locations.count == 2 {
+                let second = locations[1]
+                session.addPane(directory: second.directory, target: second.target, vertical: tab.vertical,
+                                fraction: tab.dividerFraction, explorerVisible: tab.panes[1].explorerVisible)
+                if tab.activePane == 0 { session.switchPane(nil) }
+            }
+            restored.append(session)
+        }
+        let selected = restored[workspace.activeTab]
+        if let window = selected.window {
+            window.tabGroup?.selectedWindow = window
+            window.makeKeyAndOrderFront(nil)
+            selected.activePane.focus()
+        }
+        return restored
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {

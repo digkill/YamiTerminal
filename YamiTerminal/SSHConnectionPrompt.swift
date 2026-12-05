@@ -181,7 +181,12 @@ private struct SSHProfileForm: View {
             if !profile.name.isEmpty {
                 profile = try SSHProfiles.shared.save(profile, password: password, remember: remember,
                                                       passphrase: passphrase, rememberPassphrase: rememberPassphrase)
-            } else { profile.passwordID = nil; profile.passphraseID = nil }
+            } else {
+                // A one-off connection edited from a saved profile has its own identity.
+                profile.id = UUID()
+                profile.passwordID = nil
+                profile.passphraseID = nil
+            }
             if connect {
                 finish(try SSHSession.connection(to: profile, profiles: SSHProfiles.shared.all(),
                                                  password: password, passphrase: passphrase))

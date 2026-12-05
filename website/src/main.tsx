@@ -5,6 +5,9 @@ import {
   Blocks,
   Check,
   ChevronDown,
+  Command,
+  Files,
+  PanelsTopLeft,
   Download,
   ExternalLink,
   FolderTree,
@@ -21,7 +24,8 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import "./styles.css";
 
-const download = "/releases/Yami-Terminal-0.11.1-arm64.dmg";
+const version = "0.12.0";
+const download = `/releases/Yami-Terminal-${version}-arm64.dmg`;
 const repo = "https://github.com/digkill/YamiTerminal";
 const support = "https://www.donationalerts.com/r/digkill";
 const screens = [
@@ -38,7 +42,7 @@ const screens = [
     name: "File explorer",
     icon: FolderTree,
     title: "Your files, beside your shell.",
-    text: "Browse the folder tree, rename files, or open one in nano. In an SSH tab the explorer switches to SFTP, with upload and download progress.",
+    text: "Drag files between Finder and the SFTP explorer to upload or download them. Jump to a remote path, or follow a remote shell that reports its working directory. Drop a file into the terminal to insert its path.",
     alt: "The Yami Terminal file explorer beside a development shell",
   },
   {
@@ -52,9 +56,24 @@ const screens = [
 ] as const;
 const features = [
   {
+    icon: PanelsTopLeft,
+    title: "Named workspaces",
+    text: "Save a window with its tabs, split panes, working folders and SSH profiles. Reopen it by name in a separate window.",
+  },
+  {
+    icon: Command,
+    title: "Command palette",
+    text: "Press ⇧⌘P and type a command, workspace or SSH profile name. Use the arrow keys to choose a result and Return to open it.",
+  },
+  {
+    icon: Files,
+    title: "File icons in shell output",
+    text: "Give Swift files, images and other file types their own icons in ls output. Highlight familiar folders like Downloads and src. Each option has its own switch in Settings → Experimental. Both start off.",
+  },
+  {
     icon: AppWindowMac,
-    title: "Native Mac tabs",
-    text: "Run a local login shell or start an SSH session in a new tab. Switch between both with familiar Mac shortcuts.",
+    title: "Tabs and split panes",
+    text: "Press ⌘D for side-by-side shells or ⇧⌘D to stack them. A local split opens in the same folder. An SSH split starts a second connection to the same host.",
   },
   {
     icon: KeyRound,
@@ -114,7 +133,7 @@ function App() {
           <div className="hero-copy wrap">
             <a className="release" href="#install">
               <span className="release-light" />
-              Version 0.11.1 <i /> Available for macOS
+              Version {version} <i /> Available for macOS
             </a>
             <h1 id="hero-title">
               A native terminal
@@ -122,9 +141,8 @@ function App() {
               <em>for your Mac.</em>
             </h1>
             <p>
-              Local shells, SSH connections, and a file explorer in one window.
-              <br className="desktop-br" /> Built in Swift for the way you work
-              on macOS.
+              Split a shell, connect over SSH, and save the whole workspace.
+              <br className="desktop-br" /> A native Swift terminal with a file explorer for local and remote files.
             </p>
             <div className="actions">
               <DownloadButton />
@@ -237,11 +255,11 @@ function App() {
               <h2>Get Yami Terminal.</h2>
               <p>
                 Download the disk image, open it, and drag Yami Terminal into
-                Applications.
+                Applications. To check for the next release, choose Yami Terminal → Check for Updates…
               </p>
               <DownloadButton />
               <div className="compat">
-                v0.11.1 <span>·</span> Apple Silicon <span>·</span> macOS 14+
+                v{version} <span>·</span> Apple Silicon <span>·</span> macOS 14+
               </div>
             </div>
             <ul>
