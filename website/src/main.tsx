@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import "./styles.css";
 
-const version = "0.12.0";
+const version = "0.12.1";
 const download = `/releases/Yami-Terminal-${version}-arm64.dmg`;
 const repo = "https://github.com/digkill/YamiTerminal";
 const support = "https://www.donationalerts.com/r/digkill";
@@ -34,7 +34,7 @@ const screens = [
     name: "Workspace",
     icon: Terminal,
     title: "A shell for every task.",
-    text: "Keep long-running commands in their own tabs. Follow the working directory in the status bar and jump back through folder history.",
+    text: "Click + for a local tab. Right-click or Control-click + to start an SSH connection or choose a saved profile. Follow the working directory in the status bar and jump back through folder history.",
     alt: "Puppy Agent running in Yami Terminal with the File Explorer open beside it",
   },
   {

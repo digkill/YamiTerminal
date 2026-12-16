@@ -82,9 +82,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         if menu === workspaceMenu { populateWorkspaces(menu); return }
         // The SSH menu is rebuilt on opening, including changes saved in another window.
         menu.removeAllItems()
-        menu.addItem(withTitle: String(localized: "New SSH Tab…"), action: #selector(newSSHTab(_:)), keyEquivalent: "").target = self
+        appendSSHItems(to: menu, parent: sourceSession(nil))
+    }
+
+    private func appendSSHItems(to menu: NSMenu, parent: TerminalWindowController?) {
+        let item = menu.addItem(withTitle: String(localized: "New SSH Tab…"), action: #selector(newSSHTab(_:)), keyEquivalent: "")
+        item.target = self
+        item.representedObject = parent
         menu.addItem(.separator())
-        appendProfiles(to: menu, parent: sourceSession(nil))
+        appendProfiles(to: menu, parent: parent)
     }
 
     private func appendProfiles(to menu: NSMenu, parent: TerminalWindowController?) {
@@ -140,14 +146,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
 
     private func showTabMenu(for parent: TerminalWindowController?, at point: NSPoint, in view: NSView? = nil) {
         let menu = NSMenu()
-        for (title, action) in [(String(localized: "Local Terminal"), #selector(newTab(_:))),
-                                (String(localized: "New SSH Tab…"), #selector(newSSHTab(_:)))] {
-            let item = menu.addItem(withTitle: title, action: action, keyEquivalent: "")
-            item.target = self
-            item.representedObject = parent
-        }
-        menu.addItem(.separator())
-        appendProfiles(to: menu, parent: parent)
+        let local = menu.addItem(withTitle: String(localized: "Local Terminal"), action: #selector(newTab(_:)), keyEquivalent: "")
+        local.target = self
+        local.representedObject = parent
+        appendSSHItems(to: menu, parent: parent)
         menu.popUp(positioning: view == nil ? nil : menu.items.first, at: point, in: view)
     }
 
@@ -173,7 +175,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             self?.sessions.removeAll { $0 === session }
         }
         session.onNewTab = { [weak self, weak session] in
-            if let session { self?.showTabMenu(for: session, at: NSEvent.mouseLocation) }
+            if let session { self?.openSession(tabOf: session) }
+        }
+        session.sshTabMenu = { [weak self, weak session] in
+            guard let self, let session else { return nil }
+            let menu = NSMenu()
+            self.appendSSHItems(to: menu, parent: session)
+            return menu
         }
         session.onEditFile = { [weak self, weak session] file in
             self?.openSession(tabOf: session, target: .editor(file))

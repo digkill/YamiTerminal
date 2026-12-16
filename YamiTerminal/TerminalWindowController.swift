@@ -10,12 +10,35 @@ private final class TerminalWindow: NSWindow {
     }
 
     override func sendEvent(_ event: NSEvent) {
+        let contextClick = event.type == .rightMouseDown
+            || (event.type == .leftMouseDown && event.modifierFlags.contains(.control))
+        if contextClick, attachedSheet == nil, let button = newTabButton(at: event.locationInWindow),
+           let menu = tabController?.sshTabMenu?() {
+            NSMenu.popUpContextMenu(menu, with: event, for: button)
+            return
+        }
         if [.leftMouseDown, .rightMouseDown, .otherMouseDown].contains(event.type),
            let contentView, let parent = contentView.superview,
            let hit = contentView.hitTest(parent.convert(event.locationInWindow, from: nil)) {
             tabController?.selectPane(containing: hit, focus: true)
         }
         super.sendEvent(event)
+    }
+
+    private func newTabButton(at point: NSPoint) -> NSButton? {
+        guard tabGroup?.isTabBarVisible == true, let frameView = contentView?.superview else { return nil }
+        var view = frameView.hitTest(frameView.superview?.convert(point, from: nil) ?? point)
+        while let hit = view {
+            // The add button belongs directly to the window's accessible tab group.
+            // Close and reconnect controls belong to individual tabs.
+            if let button = hit as? NSButton,
+               let group = button.accessibilityParent() as? NSView, group.accessibilityRole() == .tabGroup,
+               group.accessibilityParent() as? NSWindow === self {
+                return button
+            }
+            view = hit.superview
+        }
+        return nil
     }
 }
 
@@ -26,6 +49,7 @@ final class TerminalWindowController: NSWindowController, NSWindowDelegate, NSMe
     private(set) var closed = false
     var onClose: (() -> Void)?
     var onNewTab: (() -> Void)?
+    var sshTabMenu: (() -> NSMenu?)?
     var onEditFile: ((URL) -> Void)?
     private var panes: [TerminalPaneController] {
         layout.splitViewItems.compactMap { $0.viewController as? TerminalPaneController }

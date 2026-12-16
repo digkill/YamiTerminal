@@ -61,7 +61,7 @@ Drag files or folders from Finder or File Explorer into the terminal to insert t
 
 A tab can hold two independent sessions. Split a local shell to open a second shell in its current directory. Splitting an SSH session opens a separate connection using the same profile. Click a pane to focus it. The accent line above its status bar shows where keyboard input goes.
 
-The tab bar is visible from the first window. Click **+** to choose a local or SSH tab. After a connection closes or a shell exits, its output stays in the tab so you can read or copy it.
+The tab bar is visible from the first window. Click **+** to open a local terminal tab. Right-click or Control-click **+** to start an SSH connection or choose a saved profile. After a connection closes or a shell exits, its output stays in the tab so you can read or copy it.
 
 ## Workspaces
 
@@ -73,7 +73,7 @@ Open a saved name from **Workspaces** or search for it with **⌘⇧P**. Yami op
 
 Press **⌘⇧T** and enter `user@host` or a host alias from `~/.ssh/config`. An address is enough for a quick connection. To save a profile, give it a name. Each profile can specify a port, identity file, key passphrase, and login password. Separate checkboxes let you save the password and passphrase in macOS Keychain. The passphrase unlocks the selected key on your Mac. Connection settings live in `~/.yami-terminal/ssh-profiles.json`.
 
-To connect using a saved profile, select it from the **SSH** menu or the **+** menu in the tab bar. Each category has its own submenu. Uncategorized profiles appear directly in the menu. To organize a profile, press **⌘⇧T**, select it, enter a category or use the folder button to choose an existing one, then click **Save**.
+To connect using a saved profile, open the **SSH** menu or right-click **+** in the tab bar and choose the profile. Each category has its own submenu. Uncategorized profiles appear directly in the menu. To organize a profile, press **⌘⇧T**, select it, enter a category or use the folder button to choose an existing one, then click **Save**.
 
 To connect through a jump host, save the jump host as a profile with its own address and credentials. In the destination profile, select that profile as the jump host. You can chain multiple hops by assigning a jump host to an intermediate profile. Profile changes take effect on the next connection.
 
